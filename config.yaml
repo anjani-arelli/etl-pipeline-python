@@ -1,0 +1,7 @@
+# ETL configuration - change paths here, not in code.
+extract:
+  raw_file: "data/raw_sales.csv"
+validate:
+  quarantine_file: "output/quarantine.csv"
+load:
+  db_file: "output/sales.db"
