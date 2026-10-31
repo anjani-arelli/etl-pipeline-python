@@ -51,3 +51,22 @@ SELECT COUNT(*), ROUND(SUM(line_total), 2) FROM fact_sales;
 I deliberately kept dependencies to pandas + PyYAML and the stdlib. No
 framework, no magic — if you can't explain your pipeline's behavior from
 reading it, you don't actually control it.
+
+## What I'd add in production
+
+This demo stops where a portfolio project should. The same pipeline running
+against a real warehouse would also need:
+
+- **Run logging to a table, not a console** — run id, source row count,
+  loaded count, quarantined count, duration. When a load looks wrong at
+  9 a.m., the first question is always "what did last night's run do?"
+- **A quarantine threshold that fails the run** — 6% bad rows is a data
+  sample; 40% bad rows is a broken source, and the pipeline should stop
+  loudly instead of loading the good 60% and saying nothing.
+- **Schema drift checks before validation** — a renamed or retyped source
+  column should fail fast with a clear message, not surface as a cryptic
+  error three steps later.
+- **Secrets out of the config file** — connection details belong in
+  environment variables or a vault; the YAML keeps paths and behaviour
+  only. (In ADF/SSIS terms: parameters and linked-service credentials,
+  never literals in the package.)
