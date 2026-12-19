@@ -46,6 +46,13 @@ SELECT COUNT(*), ROUND(SUM(line_total), 2) FROM fact_sales;
 - Config-driven paths ≈ SSIS package configurations / ADF parameters —
   environments change, code shouldn't have to
 
+## Reviewing rejected rows
+
+`docs/quarantine-review.md` walks through how I review the quarantine
+file: count by reason first, compare the rejection rate with the last
+good run, then separate source errors from rule or mapping fixes before
+re-running.
+
 ## Design notes
 
 I deliberately kept dependencies to pandas + PyYAML and the stdlib. No
